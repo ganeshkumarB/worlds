@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ganesh, senior product designer</title>
 <link rel="icon" href="favicon.png" type="image/png"><meta property="og:type" content="website"><meta property="og:title" content="Ganesh, senior product designer"><meta property="og:description" content="Four little floating worlds: seven case studies, a UI gallery, mascots and prompts.">
 <meta name="description" content="Four little floating worlds: seven case studies, a UI gallery, mascots and prompts.">
-<link rel="preload" href="models/w5.webp?v=7" as="image" crossorigin><link rel="stylesheet" href="worlds.css?v=13" onerror="var l=this,n=+(l.dataset.n||0)+1;if(n<5)setTimeout(function(){var c=l.cloneNode();c.dataset.n=n;c.href='worlds.css?again='+n;l.replaceWith(c)},300*n)">
+<link rel="preload" href="models/w5.webp?v=7" as="image" crossorigin><link rel="stylesheet" href="worlds.css?v=14" onerror="var l=this,n=+(l.dataset.n||0)+1;if(n<5)setTimeout(function(){var c=l.cloneNode();c.dataset.n=n;c.href='worlds.css?again='+n;l.replaceWith(c)},300*n)">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/"}}</script></head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas><div class="mist" aria-hidden="true"></div><div class="ball" id="ball" aria-hidden="true"><i></i></div>
@@ -15,4 +15,4 @@
 <script>function flat(){document.body.classList.add('isflat');document.getElementById('flat').hidden=false;document.getElementById('load').hidden=true}(function(){try{if(document.createElement('canvas').getContext('webgl2'))return}catch(e){}flat()})()</script>
 <noscript><style>#flat{display:grid!important}.panel,.tools,nav,#load{display:none}body{overflow:auto}</style></noscript>
 <script>function noApp(){try{if(!sessionStorage.getItem('worlds:again')){sessionStorage.setItem('worlds:again','1');return location.reload()}}catch(e){}flat()}</script>
-<script type="module" src="app.js?v=13" onerror="noApp()"></script></body></html>
+<script type="module" src="app.js?v=14" onerror="noApp()"></script></body></html>
