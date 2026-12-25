@@ -1,0 +1,7 @@
+// Lighter delivery copies of the characters: every clip stays; the picture the matte look never shows is dropped, the others become webp, geometry is packed.
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { meshopt, prune, textureCompress, resample } from '@gltf-transform/functions'; import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer'; import { createRequire } from 'module'; import os from 'os'; import zlib from 'zlib'; import fs from 'fs';
+const sharp = createRequire(import.meta.url)(os.homedir() + '/Documents/GitHub/prompt-gallery/node_modules/sharp'); await MeshoptEncoder.ready; await MeshoptDecoder.ready;
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+for (const f of process.argv.slice(2)) { const d = await io.read(`orig/${f}.glb`), c = d.getRoot().listAnimations().length; for (const m of d.getRoot().listMaterials()) if (!/_fx|_glow/.test(m.getName())) m.setMetallicRoughnessTexture(null);
+  await d.transform(prune({ keepLeaves: true, keepAttributes: true, keepExtras: true }), resample(), textureCompress({ encoder: sharp, targetFormat: 'webp', quality: 84 }), meshopt({ encoder: MeshoptEncoder, level: 'medium' })); await io.write(`out/${f}.glb`, d);
+  const g = x => zlib.gzipSync(fs.readFileSync(x)).length / 1e3 | 0; console.log(f, 'clips', c, d.getRoot().listAnimations().length, 'gz', g(`orig/${f}.glb`), '->', g(`out/${f}.glb`)); }

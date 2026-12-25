@@ -1,6 +1,6 @@
 # ---------- light: one warm sun, one cool sky ----------
 def light(kind, loc, to, en, c, size): l = D.lights.new('l', kind); l.energy = en; l.color = rgb(c); o = D.objects.new('l', l); S.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(to) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); setattr(l, {'SUN': 'angle', 'POINT': 'shadow_soft_size'}.get(kind, 'size'), size)
-if ONE in (0, 1, 2, 3): light('SUN', (-9.5, -6.2, 8.6), (0, 0, 0), 4.6, 'ffe2bd', .07)
+if ONE in (0, 1, 2, 3, 4): light('SUN', (-9.5, -6.2, 8.6), (0, 0, 0), 4.6, 'ffe2bd', .07)
 S.world = D.worlds.new('w'); S.world.use_nodes = True; t = S.world.node_tree; bg = t.nodes['Background']; bg.inputs[0].default_value = (*rgb('bdc4ff'), 1); bg.inputs[1].default_value = .62
 light('AREA', (9, -8, 1), (0, 0, 0), 170 if ONE != 6 else 90, 'ffc4d6', 8); light('AREA', (0, -12, -9), (0, 0, -2.5), 260 if ONE != 6 else 420, 'dcd0ff', 9)   # the second one opens up the shade under the island
 if ONE == 5: light('SUN', (-7, -8, 10), (0, 0, 0), 2.9, 'fff3e4', .12); bg.inputs[0].default_value = (*rgb('eef0ff'), 1); bg.inputs[1].default_value = .92
@@ -12,7 +12,7 @@ if MODE == 'still':
     import os
     if os.environ.get('NEAR'): x_, z_, a_ = map(float, os.environ['NEAR'].split(',')); cam.location = (x_, -25, z_ + 5.2); cam.rotation_euler = (Vector((x_, 0, z_)) - cam.location).to_track_quat('-Z', 'Y').to_euler(); cam.data.angle = a_
     lp, b2, mx = [t.nodes.new(k) for k in ('ShaderNodeLightPath', 'ShaderNodeBackground', 'ShaderNodeMixShader')]; b2.inputs[0].default_value = (*rgb('bcd3f7'), 1); L = t.links.new; L(lp.outputs['Is Camera Ray'], mx.inputs[0]); L(bg.outputs[0], mx.inputs[1]); L(b2.outputs[0], mx.inputs[2]); L(mx.outputs[0], t.nodes['World Output'].inputs[0])
-    S.view_settings.view_transform = 'Khronos PBR Neutral'; r.resolution_x = W; r.resolution_y = round(W * .78); r.filepath = OUT; r.image_settings.file_format = 'PNG'; bpy.ops.render.render(write_still=True); print('STILL', round(time.time() - T0)); sys.exit()
+    S.view_settings.view_transform = 'Khronos PBR Neutral'; r.resolution_x = W; r.resolution_y = round(W * .78); r.filepath = OUT; r.image_settings.file_format = 'PNG'; r.film_transparent = bool(os.environ.get('CUT')); r.image_settings.color_mode = 'RGBA' if r.film_transparent else 'RGB'; bpy.ops.render.render(write_still=True); print('STILL', round(time.time() - T0)); sys.exit()
 # ---------- bake: light and colour into one picture, one mesh per part ----------
 import numpy as np
 C.view_layer.update(); dg = C.evaluated_depsgraph_get(); names = ['base']; piv = {'base': Matrix()}; made = []
