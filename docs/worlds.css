@@ -76,3 +76,13 @@ nav .new::after{left:calc(50% + 16px);right:auto;top:auto;bottom:62px}@media(min
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 @media(max-width:1180px) and (orientation:portrait){.tour{bottom:max(24px,env(safe-area-inset-bottom))}}@media(max-width:720px){.tour{left:16px;width:calc(100vw - 32px);padding:18px 20px 8px;bottom:max(16px,env(safe-area-inset-bottom))}.tour p{margin:6px 0 10px}.tour .n{margin:0 0 4px}.go{padding:0 16px}}
 @media(max-height:560px){.tour h2{font-size:28px;margin-bottom:6px}}
+
+/* who this is, said once beside the name */
+.who{position:relative;display:flex;align-items:baseline;gap:12px;color:var(--ink)}.who .name::after{content:"";position:absolute;inset:0}.role{font-size:15px;font-weight:600;white-space:nowrap}
+@media(max-width:1340px){.who{flex-direction:column;gap:0;align-items:flex-start}.who .name{padding:6px 0 0;line-height:1.1}.role{font-size:14px;line-height:1.35}}
+@media(max-width:560px){.tools{margin-top:0}}
+@media(max-width:374px){.role{font-size:13px}.me a{padding:0 8px;font-size:14px}.tools button{white-space:nowrap;padding:0 8px}.tools select{max-width:116px}}
+/* Firefox draws a blur over a moving picture very slowly (14 frames a second instead of 120): it goes without */
+@supports (-moz-appearance:none){.mist::before{display:none!important}}
+/* the weather menu looks and lines up the same in every browser */
+.tools{align-items:center}.wx{position:relative;display:flex;align-items:center}.wx select{appearance:none;-webkit-appearance:none;height:44px;line-height:44px;margin:0;padding:0 32px 0 14px}.wx::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}

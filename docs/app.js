@@ -71,7 +71,7 @@ function mirror() {   // every second frame, small, and only the worlds: skipped
 const gltf = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('lib/draco/')).setMeshoptDecoder(MeshoptDecoder), tl = new T.TextureLoader();
 // a picture that fails to arrive is asked for again, up to three times
 addEventListener('error', e => { const o = e.target; if (o.tagName !== 'IMG' || (o.tries = (o.tries || 0) + 1) > 3) return; setTimeout(() => { o.src = o.src.split('?')[0] + '?r' + o.tries; }, 500 * o.tries); }, true);
-const load = f => gltf.loadAsync(`models/${f}.glb?v=7`); const again = async f => { try { return await load(f); } catch { await new Promise(r => setTimeout(r, 500)); return load(f); } };
+const load = f => gltf.loadAsync(`models/${f}.glb?v=${f === 'puppy' ? 8 : 7}`); const again = async f => { try { return await load(f); } catch { await new Promise(r => setTimeout(r, 500)); return load(f); } };
 // phones and tablets get the half-size picture: four times less memory, no visible loss on a small screen
 const SMALL = i => i !== 5 && (matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 820) ? 's' : '';
 async function bake(i) { const f = `models/w${i}${SMALL(i)}.webp?v=7`, [g, m] = await Promise.all([again('w' + i), tl.loadAsync(f).catch(() => tl.loadAsync(f + '&1'))]); m.flipY = false; if (i !== 5) { m.userData.marked = 1; m.wrapS = T.RepeatWrapping; } m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; return [g, m]; }
@@ -271,10 +271,10 @@ $('bX').onclick = shutBook; book.addEventListener('cancel', e => { e.preventDefa
 // ---------- the tour: Sunny flies from building to building and says one line about each. Never starts by itself ----------
 const STOPS = Object.keys(CASES), tourBox = $('tour'); let tour = -1, tourK = 0; const tourP = new T.Vector3(), tourTo = new T.Vector3();
 function stop(i) {
-  const n = STOPS.length; tour = clamp(i, 0, n - 1); const id = STOPS[tour], c = CASES[id], r = W[0].parts[id]?.userData.r; if (!r) return endTour(); focusOn = r; $('tN').textContent = `${tour + 1} of ${n}`; $('tT').textContent = c[0]; $('tD').textContent = c[3]; $('tA').href = r.href; $('tP').disabled = tour === 0; $('tX').textContent = tour === n - 1 ? 'Finish' : 'Next';
+  const n = STOPS.length; tour = clamp(i, 0, n - 1); if (tour === n - 1) count('tour-last-stop'); const id = STOPS[tour], c = CASES[id], r = W[0].parts[id]?.userData.r; if (!r) return endTour(); focusOn = r; $('tN').textContent = `${tour + 1} of ${n}`; $('tT').textContent = c[0]; $('tD').textContent = c[3]; $('tA').href = r.href; $('tP').disabled = tour === 0; $('tX').textContent = tour === n - 1 ? 'Finish' : 'Next';
   $('live').textContent = `${tour + 1} of ${n}. ${c[0]}. ${c[3]}`; pop(420 + tour * 40); if (sunny) { sunny.idle = 'SUNNY_IDLE'; sunny.play('SUNNY_HELLO', .2, true); }
 }
-function startTour() { if (!ready || !W[0].parts.zobot || mod(Math.round(to), N)) return; skipIntro(); sayT = 0; hover(null); document.body.classList.add('touring'); tourBox.hidden = false; stop(0); $('tX').focus({ preventScroll: true }); }
+function startTour() { if (!ready || !W[0].parts.zobot || mod(Math.round(to), N)) return; count('tour-start'); skipIntro(); sayT = 0; hover(null); document.body.classList.add('touring'); tourBox.hidden = false; stop(0); $('tX').focus({ preventScroll: true }); }
 function endTour(back = true) { if (tour < 0) return; tour = -1; focusOn = null; document.body.classList.remove('touring'); tourBox.hidden = true; if (back) $('links').querySelector('button')?.focus({ preventScroll: true }); }
 $('tX').onclick = () => tour === STOPS.length - 1 ? endTour() : stop(tour + 1); $('tP').onclick = () => { stop(tour - 1); if (tour === 0) $('tX').focus({ preventScroll: true }); }; $('tE').onclick = () => endTour();
 function guideSunny(dt, calm, t) {   // Sunny beside the building in view, smaller, floating
@@ -501,6 +501,14 @@ function part(r, t, dt, calm) {   // small habits: trees sway, bubbles float, sw
   if (r.href || n === 'home') o.position.y = p.y + Math.max(0, r.s) * 1.2;
 }
 
+// ---------- counting: GoatCounter, no cookies, nothing about the person. Empty = off ----------
+// put the site code here ("my-site" for my-site.goatcounter.com). Never counts on this computer, or when the browser asks not to be tracked
+const GOAT = '', counting = GOAT && !/^(localhost|127\.|\[::1\])/.test(location.hostname) && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1', counted = new Set();
+function count(p, event = true) { if (counted.has(p)) return; counted.add(p); if (counting) fetch(`https://${GOAT}.goatcounter.com/count?${new URLSearchParams({ p, t: event ? p : document.title, ...(event ? { e: 'true' } : { r: document.referrer }), rnd: Math.random().toString(36).slice(2) })}`, { mode: 'no-cors', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {}); }
+count(location.pathname, false);
+addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (!a) return; const u = a.href, c = Object.keys(CASES).find(k => u.endsWith(CASES[k][1]));
+  count(a.id === 'cv' ? 'resume' : c ? `case-${c}${a.id === 'tA' ? '-from-tour' : ''}` : /#work$/.test(u) ? 'see-my-work' : /#contact$/.test(u) ? 'contact' : a.closest('#links') ? 'open-' + W[mod(Math.round(to), N)].name.toLowerCase().replace(/ /g, '-') : 'name'); }, true);
+
 // ---------- start: the first world, then the rest ----------
 document.body.classList.add('booting'); requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 const first = mod(Math.round(pos), N);
@@ -510,4 +518,4 @@ const first = mod(Math.round(pos), N);
   await cast2().catch(console.error); if ((store.s || []).filter(k => k < 4).length === 4) { made = camp(); const quiet = () => drag || tour >= 0 || Math.abs(to - pos) > .01 || book.open ? setTimeout(quiet, 300) : relay(); made.then(quiet).catch(console.error); }
   for (let k = 1; k < 4; k++) { const i = (first + (k % 2 ? (k + 1) / 2 : 4 - k / 2)) % 4; await world(i).catch(console.error); host(i).catch(console.error); } document.body.dataset.all = 1;
 })();
-window.__w = { get wetness() { return wetness; }, set wetness(v) { wetness = v; }, startTour, stop, endTour, burst, get tour() { return tour; }, get asleep() { return asleep; }, set touched(v) { touched = v; }, get pup() { return pup; }, get intro() { return intro; }, gl, scene, talk, HELLO, step(sec) { for (let k = 0; k < sec * 60; k++) draw(last + 1000 / 60); }, openBook, wx, get cam() { return cam; }, T, get sunny() { return sunny; }, reveal, get N() { return N; }, party, get pos() { return pos; }, get to() { return to; }, W, go, get dpr() { return dpr; }, info: gl.info, hosts, get over() { return over; } };
+window.__w = { counted, get wetness() { return wetness; }, set wetness(v) { wetness = v; }, startTour, stop, endTour, burst, get tour() { return tour; }, get asleep() { return asleep; }, set touched(v) { touched = v; }, get pup() { return pup; }, get intro() { return intro; }, gl, scene, talk, HELLO, step(sec) { for (let k = 0; k < sec * 60; k++) draw(last + 1000 / 60); }, openBook, wx, get cam() { return cam; }, T, get sunny() { return sunny; }, reveal, get N() { return N; }, party, get pos() { return pos; }, get to() { return to; }, W, go, get dpr() { return dpr; }, info: gl.info, hosts, get over() { return over; } };
