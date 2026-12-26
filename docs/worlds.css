@@ -28,7 +28,7 @@ nav .new{position:relative}nav .new::after{content:"";position:absolute;right:16
 .right img{position:absolute;left:7%;bottom:17%;width:86%;height:62%;object-fit:cover;object-position:0 0;border:6px solid #fff;border-radius:8px;box-shadow:0 18px 26px rgb(60 40 20/.28);transform-origin:50% 100%;transform:rotateX(92deg);transition:transform .7s .42s cubic-bezier(.2,1.3,.4,1)}.open .right img{transform:translateZ(54px) rotateX(-3deg)}
 .right i{position:absolute;bottom:9%;width:34%;height:15%;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--cover);transform-origin:50% 100%;transform:rotateX(92deg);transition:transform .6s .62s cubic-bezier(.2,1.4,.4,1)}.right i:nth-of-type(1){left:4%}.right i:nth-of-type(2){left:33%;height:11%;background:#ffc83a;transition-delay:.7s}.right i:nth-of-type(3){left:62%}.open .right i{transform:translateZ(84px) rotateX(-4deg)}
 .book h2{margin:auto 0 0;font-size:clamp(30px,3.6vw,44px);line-height:1.02;letter-spacing:-.035em}.book p{margin:12px 0 22px;font-size:19px}.book .go{background:#10264f;color:#fff;white-space:nowrap}.book button{color:#10264f;margin:0 0 auto -14px}.book button:hover{background:#f0e4cc}.book :focus-visible{outline-color:#10264f}
-@media(max-width:560px){header{flex-wrap:wrap}.me{margin-right:0}.tools{width:100%;justify-content:space-between;margin:-6px 0 0 -14px;width:calc(100% + 14px)}}
+@media(max-width:779px){header{flex-wrap:wrap}.me{margin-right:0}.tools{width:100%;justify-content:space-between;margin:-6px 0 0 -14px;width:calc(100% + 14px)}}
 @media(max-width:1180px) and (orientation:portrait){.panel{bottom:calc(152px + env(safe-area-inset-bottom))}nav{left:0;right:0;margin:auto;width:fit-content;max-width:calc(100vw - 24px);bottom:max(20px,env(safe-area-inset-bottom))}nav button{width:132px;min-height:88px;font-size:15px}nav img{width:56px;height:56px}h1{font-size:clamp(44px,8vw,72px)}.panel{width:min(520px,calc(100vw - 40px))}.panel p{font-size:23px;max-width:480px}}
 @media(max-width:900px){header{padding:max(10px,env(safe-area-inset-top)) 14px 0 20px}.panel{left:max(20px,calc(50vw - 340px))}}
 @media(max-width:720px){.panel{left:20px;bottom:calc(118px + env(safe-area-inset-bottom))}.panel p{margin:8px 0 14px;font-size:19px;max-width:340px}
@@ -80,7 +80,7 @@ nav .new::after{left:calc(50% + 16px);right:auto;top:auto;bottom:62px}@media(min
 /* who this is, said once beside the name */
 .who{position:relative;display:flex;color:var(--ink)}.who .name::after{content:"";position:absolute;inset:0}.role{font-size:15px;font-weight:600;white-space:nowrap}
 @media(max-width:1340px){.who .name{padding:6px 0 0;line-height:1.1}.role{font-size:14px;line-height:1.35}}
-@media(max-width:560px){.tools{margin-top:0}}
+@media(max-width:779px){.tools{margin-top:0}}
 @media(max-width:374px){.role{font-size:13px}.me a{padding:0 8px;font-size:14px}.tools button{white-space:nowrap;padding:0 8px}}
 /* Firefox draws a blur over a moving picture very slowly (14 frames a second instead of 120): it goes without */
 @supports (-moz-appearance:none){.mist::before{display:none!important}}
@@ -96,7 +96,7 @@ header{z-index:4}.who{align-items:center;gap:10px}.id{display:flex;align-items:b
 @media(pointer:coarse){.menu button{min-height:44px}}
 @media(max-width:1340px){.id{flex-direction:column;align-items:flex-start;gap:0}}
 /* phones: name and Contact on the first line; Resume, weather and the two switches on the second */
-@media(max-width:560px){header{gap:6px 0}.who{flex:1}.me,.tools{display:contents}.me a:not(#cv){margin-right:-4px}header::after{content:"";order:1;width:100%}.me #cv,.wx,.sq{order:2}.wx{flex:1;margin-left:2px}#wx{max-width:100%}.wx{position:static}.menu{top:calc(100% + 6px);right:14px;max-height:calc(100dvh - 130px)}.sq:last-child{margin-right:-4px}}
+@media(max-width:779px){header{gap:6px 0}.who{flex:1}.me,.tools{display:contents}.me a:not(#cv){margin-right:-4px}header::after{content:"";order:1;width:100%}.me #cv,.wx,.sq{order:2}.wx{flex:1;margin-left:2px}#wx{max-width:100%}.wx{position:static}.menu{top:calc(100% + 6px);right:14px;max-height:calc(100dvh - 130px)}.sq:last-child{margin-right:-4px}}
 @media(max-width:374px){.me #cv{padding:0 11px 0 9px;gap:5px}#wx{padding:0 4px 0 8px}.logo{width:30px;height:35px}}
 /* the words and buttons are there from the first moment, so the loader keeps to the space above them */
 @media(max-width:1180px) and (orientation:portrait){.load{top:36%}}@media(max-height:560px){.load{top:46%}.pals{scale:.7;margin:-20px auto}}
@@ -105,9 +105,12 @@ header{z-index:4}.who{align-items:center;gap:10px}.id{display:flex;align-items:b
 .wish .pair{display:flex;gap:8px;margin:8px 0 18px}.wish input{flex:1;min-width:0;height:48px;padding:0 14px;border:2px solid #6d7fa6;border-radius:12px;background:#fff;color:#10264f;font:600 17px F,system-ui,sans-serif}.wish .pair button{background:#e3ecfa;min-height:48px}.wish .pair button:hover{background:#d3e0f6!important}.wish textarea{margin-top:8px}
 @media(max-height:720px){.wish{padding:14px 20px 10px;max-height:calc(100dvh - 16px);overflow:auto}.wish svg{display:none}}
 .dr{position:relative}.dress{width:280px;padding:14px}.dress fieldset{margin:0;padding:0;border:0;min-width:0}.dress fieldset+fieldset{margin-top:14px}.dress legend{padding:0;margin:0 0 8px;font-weight:600;font-size:15px}.dress fieldset div{display:flex;flex-wrap:wrap;gap:6px}.dress label{position:relative;cursor:pointer}.dress input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.dress label span{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:12px;background:#edf2fb;font-size:15px;font-weight:500}.dress label:hover span{background:#dde7f8}.dress input:checked+span{background:#10264f;color:#fff}.dress input:focus-visible+span{outline:3px solid #2f6fe0;outline-offset:2px}.dress #tilt{width:100%;margin-top:14px;min-height:44px;background:#edf2fb;color:#10264f}#wear[aria-expanded=true]::after{display:none}#wear[aria-expanded=true]{background:rgb(255 255 255/.28)}
-@media(max-width:560px){.dr{position:static;order:2}.dress{position:fixed;top:auto;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-width:none}}@media(max-width:374px){#cv .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.me #cv{padding:0 11px}}@media(forced-colors:active){.dress input:checked+span{outline:3px solid Highlight}}
+@media(max-width:779px){.dr{position:static;order:2}.dress{position:fixed;top:auto;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-width:none}}@media(max-width:374px){#cv .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.me #cv{padding:0 11px}}@media(forced-colors:active){.dress input:checked+span{outline:3px solid Highlight}}
 .dress #tilt[hidden]{display:none}
-@media(max-width:560px){#wx{padding:0 4px 0 10px;gap:3px}}
+@media(max-width:779px){#wx{padding:0 4px 0 10px;gap:3px}}
 .isflat{--ink:#10264f;color:#10264f}.isflat .flat,.isflat header a:not(#cv){color:#10264f}.isflat .dr{display:none}
 .isflat .role{color:#10264f}
 @media(max-width:640px){.note{top:calc(124px + env(safe-area-inset-top))}.note button{flex:none}}
+
+header,nav{transition:opacity .25s}.leaving header,.leaving .panel,.leaving nav,.leaving .tag,.leaving .ball,.leaving .note{opacity:0;pointer-events:none}.leaving .book{opacity:0;transition:opacity .25s}.leaving .book::backdrop{opacity:0;transition:opacity .25s}
+@media(max-width:400px){.me #cv{padding:0 11px 0 9px;gap:5px}#wx{padding:0 2px 0 6px;font-size:15px;letter-spacing:-.01em}#wx .chev{width:16px;height:16px}}
