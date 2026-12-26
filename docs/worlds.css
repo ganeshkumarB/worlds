@@ -114,3 +114,7 @@ header{z-index:4}.who{align-items:center;gap:10px}.id{display:flex;align-items:b
 
 header,nav{transition:opacity .25s}.leaving header,.leaving .panel,.leaving nav,.leaving .tag,.leaving .ball,.leaving .note{opacity:0;pointer-events:none}.leaving .book{opacity:0;transition:opacity .25s}.leaving .book::backdrop{opacity:0;transition:opacity .25s}
 @media(max-width:400px){.me #cv{padding:0 11px 0 9px;gap:5px}#wx{padding:0 2px 0 6px;font-size:15px;letter-spacing:-.01em}#wx .chev{width:16px;height:16px}}
+/* a look inside: the first screen of the site, shown while the mouse rests on a world */
+.peek{position:fixed;left:0;top:0;z-index:4;width:276px;padding:8px 8px 12px;border-radius:14px;background:#fff;color:#10264f;box-shadow:0 16px 36px rgb(16 38 79/.24);pointer-events:none;opacity:0;visibility:hidden;scale:.96;transition:opacity .16s,scale .22s cubic-bezier(.3,1.4,.5,1),visibility 0s .16s}.peek.on{opacity:1;visibility:visible;scale:1;transition-delay:0s}
+.peek img{display:block;width:260px;height:163px;border-radius:8px;object-fit:cover;background:#e8edf7}.peek b,.peek span{display:block;padding:0 6px}.peek b{margin-top:10px;font-size:17px;letter-spacing:-.01em}.peek span{font-size:15px;line-height:1.35}
+.booting .peek,.touring .peek{display:none}

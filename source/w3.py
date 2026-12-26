@@ -1,12 +1,8 @@
-# Prompt Gallery: an island resting on a pile of books; boards with prompts and one result. card1-3, bub1-2, pencil, tree1-2 are parts
+# Prompt Gallery: boards with prompts and one result. card1-3, bub1-2, pencil, tree1-2 are parts
 P.update(rim='f0c7a4', wall='f7e2cc', wallB='ecc6a8')
-B3 = dict(teal='4fb8a8', tealD='3d9c90')
 ol = land(g, 0, -.05, 0, 4.1, .9, 14, 17, 'green', 'rim', .035); blocks(0, -.05, ol, -.58, -2.9, -.25, 12, 9, .955, ('wallB', 'white', 'path'), .5); [ivy(0, -.05, ol, -.05, a, n, 20 + k) for k, (a, n) in enumerate(((-2.2, 7), (-.8, 6)))]
 T1 = land(g, 0, .95, .88, 2.85, .92, 11, 31, 'lime', 'wall'); blocks(0, .95, T1, .34, -2.8, -.35, 9, 5, .955, ('wallB', 'white', 'path'), .4)
-for k, (wd, d_, r_, c, c2) in enumerate(((6.5, 4.7, .05, '56bba9', '43a294'), (5.6, 4.2, -.10, 'yellow', 'orange'), (4.7, 3.7, .12, 'coral', 'coralD'), (3.6, 3.1, -.06, 'blue', 'blueD'))):
-    z = -1.72 - k * .80; e = grp(0, 0, z, 1, r_); box(e, .06, 0, .08, wd - .30, d_ - .26, .52, 'cream', .03); [box(e, .06, -d_ / 2 + .125, .16 + q * .115, wd - .34, .02, .018, 'path', 0) for q in range(4)]; [box(e, wd / 2 - .085, 0, .16 + q * .115, .02, d_ - .30, .018, 'path', 0) for q in range(4)]
-    [box(e, 0, 0, q, wd, d_, .13, c, .05) for q in (-.03, .56)]; cyl(e, -wd / 2 + .06, d_ / 2 - .02, .33, .36, d_ - .04, c, bev=.05, rot=(pi / 2, 0, 0), n=36); [cyl(e, -wd / 2 + .06, y, .33, .375, .10, c2, bev=.02, rot=(pi / 2, 0, 0), n=36) for y in (-d_ / 2 + .55, d_ / 2 - .35)]
-    [box(e, a * (wd / 2 - .20), -d_ / 2 + .17, q, .44, .38, .16, c2, .05) for a in (1,) for q in (-.045, .545)]; x_ = wd * (.16, -.12, .10, .05)[k]; box(e, x_, -d_ / 2 + .03, -.52, .26, .05, .70, ('coral', 'mint', 'yellow', 'pink')[k], .015); prof(e, [(-.13, 0), (-.13, -.16), (0, -.05), (.13, -.16), (.13, 0)], .05, ('coral', 'mint', 'yellow', 'pink')[k], x_, -d_ / 2 + .03, -.50, .01)
+under(4.1, 2, 'rim', ("cf9f92", "bd93ac", "a98bc0"))
 def board(n_, x, y, h, c, c2, r_):
     e0 = put(n_, x, y, .85, 1, r_); e = grp(0, 0, 0, 1, 0, e0, None, -.06); [box(e, a * .52, .03, -.05, .14, .16, .5, 'wood', .03) for a in (-1, 1)]; box(e, 0, 0, .16, 1.60, .17, h - .16, 'white', .07); box(e, 0, -.05, .25, 1.42, .14, h - .34, c, .05); box(e, 0, -.10, h - .36, 1.42, .08, .27, c2, .04); [ball(e, -.56 + k * .15, -.15, h - .225, .042, q, (1, .6, 1)) for k, q in enumerate(('coral', 'yellow', 'mint'))]; return e
 def rows(e, h, n, cols, ln):
