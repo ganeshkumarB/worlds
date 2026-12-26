@@ -1,6 +1,6 @@
 # Worlds
 
-The entrance to my work: five floating worlds that lead to the portfolio, UI Gallery, Mascot Gallery, Prompt Gallery and how I work.
+The entrance to my work: five floating worlds that lead to the portfolio, Kalai Kit, Mascot Gallery, Prompt Gallery and how I work.
 
 - `docs/` is the live page (GitHub Pages serves it as it is). Run: `python3 -m http.server 8840 -d docs`.
 - `source/` holds the Blender scripts that make the worlds. Paths in `source/README.md` are from the Portfolio repo they came from.

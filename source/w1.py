@@ -1,4 +1,4 @@
-# UI Gallery: a control desk with things you can press. dial, tog1/2, fader, slide, swL/R, pop1/2 move in the page: keep their pivots
+# Kalai Kit: a control desk with things you can press. dial, tog1/2, fader, slide, swL/R, pop1/2 move in the page: keep their pivots
 P.update(rim='c6b2e6', wall='e6dbf6', wallB='cdbbeb', deep='b7a4e2', deepB='a08fd6', deepC='9284cc')
 island(4.35, 3); T1 = land(g, 0, .95, 1.0, 2.85, 1.05, 11, 24, 'lime', 'wall'); blocks(0, .95, T1, .42, -2.8, -.35, 9, 5, .955, ('wallB', 'white', 'path'), .55)
 e = grp(0, .6, 1.10, 1.35, 0, None, None, .34)   # the desk

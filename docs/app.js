@@ -17,7 +17,7 @@ const CASES = { console: ['Operator console', 'case-operator-console.html', 'ope
 // sky top, sky bottom, text colour, where Sunny, Puppy and the host stand
 const W = [
   { name: 'Portfolio', text: 'Seven case studies on one mountain. Every building is one of them.', go: ['See my work', ROOT + 'portfolio.html#work'], sky: ['#93bdf3', '#e6effb'], ink: '#10264f', sunny: [-.95, -3.2], pup: [-2.1, -2.9], host: ['wisy', 2.42, -3.15, .82, 'Wisy'], lamps: [] },
-  { name: 'UI Gallery', text: 'Buttons, switches and sliders to copy and use. Press the ones on the island.', go: ['Open UI Gallery', 'https://gallery.ganeshuxcraft.in/'], sky: ['#c4bbf6', '#fcebf2'], ink: '#251a5e', sunny: [-1.1, -2.2], pup: [.05, -2.55], host: ['chroma', 1.4, -2.2, .95, 'Chroma'], lamps: [] },
+  { name: 'Kalai Kit', text: 'Buttons, switches and sliders to copy and use. Press the ones on the island.', go: ['Open Kalai Kit', 'https://gallery.ganeshuxcraft.in/'], sky: ['#c4bbf6', '#fcebf2'], ink: '#251a5e', sunny: [-1.1, -2.2], pup: [.05, -2.55], host: ['chroma', 1.4, -2.2, .95, 'Chroma'], lamps: [] },
   { name: 'Mascot Gallery', text: 'Twenty mascots share one house.', go: ['Meet the mascots', ROOT + 'mascots/'], sky: ['#ffc6ae', '#fff2df'], ink: '#4a1a0c', sunny: [-.95, -1.75], pup: [.85, -2.3], host: ['lumi', 2.15, -1.65, .95, 'Lumi'], lamps: [[-2.2, -3, 0]] },
   { name: 'Prompt Gallery', text: 'AI prompts, each shown with the result it made.', go: ['Open Prompt Gallery', 'https://prompts.ganeshuxcraft.in/'], sky: ['#a5dacd', '#f7f8e6'], ink: '#07362f', sunny: [-1.45, -2.2], pup: [-.2, -2.7], host: ['pixi', 1.55, -2.2, .95, 'Pixi'], lamps: [[2.5, -2.55, 0]] },
   { name: 'Process', text: 'One idea, three steps: a sketch, a wireframe, the finished screen.', go: ['See how I work', ROOT + 'portfolio.html#process'], sky: ['#f3b6c4', '#fff0e2'], ink: '#4c1530', sunny: [-1.3, -2.55], pup: [-.05, -2.95], host: ['tally', 1.75, -2.55, .95, 'Tally'], lamps: [[-3.35, -2.35, 0]] }
@@ -310,7 +310,7 @@ function hit(now = true) { if (!ready || drag?.moved) return null; ray.setFromCa
   // the ground has many triangles: while the pointer only hovers, look at it a few times a second
   const t = performance.now(); if (now || t - landAt > 90 && (mouse.x !== landX || mouse.y !== landY || t - landAt > 500)) { landAt = t; landX = mouse.x; landY = mouse.y; const g = ray.intersectObject(b, false)[0]; landR = g && (!h || g.distance < h.distance) ? (w.land ??= { o: b, land: true, in: n }) : null; }
   return landR?.in === n ? landR : r; }
-// the world itself is a way in: its ground, trees, houses and cards open its page. Case buildings, the UI Gallery's switches and the mascots keep their own play
+// the world itself is a way in: its ground, trees, houses and cards open its page. Case buildings, the Kalai Kit's switches and the mascots keep their own play
 const opens = r => !!r && (r.land || r.part && r.w !== undefined && !r.href && !(r.w === 1 && !/^tree/.test(r.part)));
 // the world drifts a little, so a press just past its edge still counts
 function nearly(want = opens) { const { x, y } = mouse; let r = null; for (const [a, b] of [[0, -10], [0, 10], [-10, 0], [10, 0]]) { mouse.set(x + a * 2 / innerWidth, y + b * 2 / innerHeight); const h = hit(); if (want(h)) { r = h; break; } } mouse.set(x, y); return r; }
