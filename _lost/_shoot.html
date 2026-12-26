@@ -1,0 +1,16 @@
+<!doctype html><body style="margin:0;background:transparent"><canvas id=c width=640 height=720></canvas>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/"}}</script>
+<script type="module">
+import * as T from 'three'; import {GLTFLoader} from './lib/loaders/GLTFLoader.js'; import {DRACOLoader} from './lib/loaders/DRACOLoader.js'; import {MeshoptDecoder} from './lib/meshopt_decoder.module.js'; import {RoomEnvironment} from './lib/RoomEnvironment.js';
+try{
+const gl=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true,preserveDrawingBuffer:true}); gl.toneMapping=T.NeutralToneMapping; gl.setClearColor(0,0);
+const s=new T.Scene(); s.environment=new T.PMREMGenerator(gl).fromScene(new RoomEnvironment(),.05).texture; s.environmentIntensity=.4;
+const k=new T.DirectionalLight('#ffe6bd',2.1);k.position.set(-4,5,6);const h=new T.HemisphereLight('#fff','#ffb066',.95);s.add(k,h);
+const cam=new T.PerspectiveCamera(24,640/720,.1,50);cam.position.set(0,.35,8);cam.lookAt(0,.22,0);
+const L=new GLTFLoader();const d=new DRACOLoader();d.setDecoderPath('./lib/draco/');L.setDRACOLoader(d);L.setMeshoptDecoder(MeshoptDecoder);
+const g=await L.loadAsync('models/sunny.glb?v=8'),b=g.scene;s.add(b);b.updateMatrixWorld(true);const bb=new T.Box3();let par;
+b.traverse(o=>{if(o.name==='SUNNY_PARTS')par=o;if(o.name==='SUNNY_BODY')bb.setFromObject(o);if(o.isMesh){if(/STEM|TIP/.test(o.name+(o.parent?.name||''))||/^Icosphere/.test(o.name))o.visible=false;for(const m of [o.material].flat())if(!/eye/i.test(m.name)&&!/HIGHLIGHT/.test(m.name)){m.roughness=1;m.roughnessMap=null;if('clearcoat'in m){m.clearcoat=0;m.sheen=0;m.specularIntensity=.25}}}});
+const sp=new T.Group(),leaf=new T.MeshStandardMaterial({color:'#6fbf3a',roughness:1}),st=new T.Mesh(new T.CylinderGeometry(.045,.06,.34,10),leaf);st.position.y=.12;sp.add(st);for(const q of[-1,1]){const l=new T.Mesh(new T.SphereGeometry(.26,22,14),leaf);l.scale.set(1.15,.4,.5);l.position.set(q*.25,.34,0);l.rotation.z=q*.42;sp.add(l)}sp.position.set(0,bb.max.y-.04,0);b.add(sp);par.attach(sp);
+const mx=new T.AnimationMixer(b);window.shot=(n,t,ry=0,rz=0,droop=0)=>{mx.stopAllAction();const cl=g.animations.find(a=>a.name===n),a=mx.clipAction(cl);a.reset().play();a.setLoop(T.LoopOnce);a.clampWhenFinished=true;mx.setTime(t);b.rotation.set(0,ry,rz);sp.children.slice(1).forEach((l,i)=>{l.rotation.z=(i?1:-1)*(.42-droop);l.position.y=.34-droop*.12});gl.render(s,cam);return c.toDataURL('image/png')};document.body.dataset.ready='1';
+}catch(e){document.body.dataset.err=e.stack}
+</script>
