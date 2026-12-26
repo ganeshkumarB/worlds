@@ -46,7 +46,7 @@ nav{width:auto;left:12px;right:12px;max-width:520px;bottom:max(12px,env(safe-are
 .clayball #gl,.clayball #gl.hit,.clayball #gl.drag{cursor:none}
 /* the Portfolio world says how many case studies there are; the names are on the buildings */
 .seven{display:flex;align-items:center;gap:12px;font-weight:600;font-size:23px;line-height:1.08;letter-spacing:-.01em}.seven b{font-size:92px;line-height:.8;font-weight:700;letter-spacing:-.05em;padding:6px 0 8px}
-/* the nav has no box: five small islands float on the sky; the open one is larger, higher and underlined */
+/* the nav has no box: four small islands float on the sky; the open one is larger, higher and underlined */
 nav{background:none;box-shadow:none;padding:0;gap:0;align-items:flex-end;overflow:visible}
 nav button{position:relative;background:none;color:var(--ink);border-radius:16px;font-weight:600;gap:4px;padding-bottom:12px;transition:color .4s,scale .15s}
 nav button:hover,nav button[aria-current=true]{background:none}

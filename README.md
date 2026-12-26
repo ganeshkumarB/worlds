@@ -1,6 +1,6 @@
 # Worlds
 
-The entrance to my work: five floating worlds that lead to the portfolio, Kalai Kit, Mascot Gallery, Prompt Gallery and how I work.
+The entrance to my work: four floating worlds that lead to the portfolio, Kalai Kit, Mascot Gallery and Prompt Gallery.
 
 - `docs/` is the live page (GitHub Pages serves it as it is). Run: `python3 -m http.server 8840 -d docs`.
 - `docs/gate/` is the way between this page and the sites: clouds close, the page changes, the same clouds part. Every site keeps a copy; change it here first, then copy it to all. `python3 tools/preview_all.py` runs the five sites together on this computer.
