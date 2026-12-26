@@ -22,6 +22,8 @@ const W = [
   { name: 'Prompt Gallery', text: 'AI prompts, each shown with the result it made.', go: ['Open Prompt Gallery', 'https://prompts.ganeshuxcraft.in/'], sky: ['#a5dacd', '#f7f8e6'], ink: '#07362f', sunny: [-1.45, -2.55], pup: [-.45, -2.75], host: ['pixi', 1.55, -2.2, .95, 'Pixi'], lamps: [[2.5, -2.55, 0]] }
 ];
 const SECRET = { name: 'Camp', text: 'You found the hidden world. Everyone is here, and Sunny saved you a seat.', go: ['Say hello to Ganesh', ROOT + 'portfolio.html#contact'], sky: ['#3c3678', '#8a5c8c'], ink: '#ffffff', on: '#10264f', sunny: [-1.55, -2.55], pup: [1.3, -2.7], lamps: [], camp: [[0, -3.5, -1.0], [1, -2.65, -1.9], [2, 2.1, .3], [3, 3, -1.2]] };
+// worlds that can be looked at but not entered yet (user, 2026-12-26). To open one again take its number out: 1 Kalai Kit, 2 Mascot Gallery, 3 Prompt Gallery. The plain page in index.html (#flat) lists them too
+const UPCOMING = new Set([1, 2, 3]), LOCK = '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 11h12v8.500H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>'; W.forEach((w, i) => { if (UPCOMING.has(i)) w.go = ['Upcoming', '']; });
 const FLOOR = .04, SUNNY = .56;   // how large Sunny is on a world
 
 // ---------- the motion button ----------
@@ -194,7 +196,7 @@ async function world(i) {
   for (const l of w.lamps) { const s = new T.Sprite(glowMat); s.position.copy(V(l[0], l[1], l[2] + .95)); s.scale.setScalar(1.7); w.f.add(s); (w.glows ||= []).push(s); }
   bendy(w, i); puddles(w, i); for (const n in SMOKE) if (w.parts[n]) smoke(w.parts[n], n); garden(w, i); strings(w, i); aura(w, i); if (i === 0) { water(w.f); beam(w); } dress(i);
   if (i === 1) for (const n in w.parts) if (w.parts[n].userData.r) w.parts[n].userData.r.toy = 1;
-  if (ready) { await warm(w.f, wanted); w.f.visible = true; }
+  if (ready) { await warm(w.f, wanted); w.low = still.matches ? 0 : 1; w.f.visible = true; }   /* it floats up into place instead of popping in */
 }
 // what bends in the wind: tree crowns and the flowers. Each point gets its own softness; stems and trunks stay put
 const FLOWERS = [[[-2.75, 3.62], [-2.55, 3.82], [-2.25, 3.95], [3.25, 2.85], [3.48, 2.68]], [[-2.85, 2.82], [-2.62, 3], [2.25, 3.18], [2.5, 3.02]], [[-1.6, 3.5], [-1.38, 3.68], [-1.1, 3.72], [2.85, 2.5], [3.1, 2.35]], [[-2, 3.2], [-1.75, 3.4], [-1.48, 3.45]], [[-1.4, 3.85], [-1.15, 3.65], [3.75, 2], [3.95, 1.75]]];
@@ -312,12 +314,12 @@ async function host(i) { const w = W[i], [id, x, y, s, nm] = w.host, g = await a
 const cameBack = q.has('back') || (performance.getEntriesByType('navigation')[0]?.type === 'back_forward'), startAt = [+q.get('w'), +history.state?.w].find(n => n >= 1 && n <= K) || 1;
 let shut = null, pos = startAt - 1, vel = 0, to = pos, drag = null, cur = -1, open = 0, ready = false; const ptr = new T.Vector2(0, 0), look = new T.Vector2(), mouse = new T.Vector2(9, 9);
 function go(i) { endTour(false); let d = mod(i - Math.round(to), N); if (d > N / 2) d -= N; if (d) { to = Math.round(to) + d; whoosh(); } }
-const nav = $('nav'), TINT = ['#cfe9b4', '#dccfff', '#ffd9b0', '#bdeadb', '#ffc4b5']; const navButton = (w, i) => { const b = document.createElement('button'); b.type = 'button'; const [one, ...rest] = w.name.split(' '); b.innerHTML = `<img src="img/nav${i === K ? 'camp' : i}.webp?v=9" alt="" width="96" height="96" draggable="false"><span>${one}${rest.length ? `<span class="more"> ${rest.join(' ')}</span>` : ''}</span>`; b.style.setProperty('--tint', TINT[i]); b.onclick = () => go(i); nav.append(b); return b; }; W.forEach(navButton);
+const nav = $('nav'), TINT = ['#cfe9b4', '#dccfff', '#ffd9b0', '#bdeadb', '#ffc4b5']; const navButton = (w, i) => { const b = document.createElement('button'); b.type = 'button'; const [one, ...rest] = w.name.split(' '); b.innerHTML = `<img src="img/nav${i === K ? 'camp' : i}.webp?v=9" alt="" width="96" height="96" draggable="false"><span>${one}${rest.length ? `<span class="more"> ${rest.join(' ')}</span>` : ''}</span>${UPCOMING.has(i) ? `<span class="lk">${LOCK}<span class="sr">, upcoming</span></span>` : ''}`; b.style.setProperty('--tint', TINT[i]); b.onclick = () => go(i); nav.append(b); return b; }; W.forEach(navButton);
 let swap = 0;
 function panel(i) {
   if (i === cur) return; const first = cur < 0; cur = i; visit(i); if (i < K) try { const p = new URLSearchParams(location.search); p.delete('w'); p.delete('back'); history.replaceState({ w: i + 1 }, '', location.pathname + (p.size ? '?' + p : '') + location.hash); } catch { /* the address stays as it is */ } const w = W[i]; [...nav.children].forEach((b, j) => b.setAttribute('aria-current', j === i));
   const put = () => { $('h').textContent = w.name; $('p').textContent = w.text; if (i === 0) { $('p').innerHTML = `<span class="seven"><b>${Object.keys(CASES).length}</b> <span>case<br>studies</span></span>`; } const L = $('links'); L.textContent = '';
-    { const a = document.createElement('a'); a.className = 'go'; a.href = w.go[1]; a.textContent = w.go[0]; L.append(a); } if (i === 0) { const b = document.createElement('button'); b.type = 'button'; b.className = 'go alt'; b.textContent = 'Take the tour'; b.onclick = startTour; L.append(b); } $('panel').classList.remove('out'); };
+    if (UPCOMING.has(i)) { const u = document.createElement('p'); u.className = 'soon'; u.innerHTML = LOCK + 'Upcoming'; L.append(u); } else { const a = document.createElement('a'); a.className = 'go'; a.href = w.go[1]; a.textContent = w.go[0]; L.append(a); } if (i === 0) { const b = document.createElement('button'); b.type = 'button'; b.className = 'go alt'; b.textContent = 'Take the tour'; b.onclick = startTour; L.append(b); } $('panel').classList.remove('out'); };
   clearTimeout(swap); if (first || still.matches) put(); else { $('panel').classList.add('out'); swap = setTimeout(put, 230); $('live').textContent = w.name; }
 }
 
@@ -334,7 +336,7 @@ function hit(now = true) { if (!ready || drag?.moved) return null; ray.setFromCa
 const opens = r => !!r && (r.land || r.part && r.w !== undefined && !r.href && !(r.w === 1 && !/^tree/.test(r.part)));
 // the world drifts a little, so a press just past its edge still counts
 function nearly(want = opens) { const { x, y } = mouse; let r = null; for (const [a, b] of [[0, -10], [0, 10], [-10, 0], [10, 0]]) { mouse.set(x + a * 2 / innerWidth, y + b * 2 / innerHeight); const h = hit(); if (want(h)) { r = h; break; } } mouse.set(x, y); return r; }
-function enter(e) { const a = $('links').querySelector('a.go'), w = W[mod(Math.round(pos), N)]; if (!a || a.href !== new URL(w.go[1], location.href).href || $('panel').classList.contains('out')) return; whoosh();
+function enter(e) { if (UPCOMING.has(mod(Math.round(pos), N))) { talk('Upcoming. Not open yet', 3); if (sunny && !still.matches) sunny.sv += 2.2; return; } const a = $('links').querySelector('a.go'), w = W[mod(Math.round(pos), N)]; if (!a || a.href !== new URL(w.go[1], location.href).href || $('panel').classList.contains('out')) return; whoosh();
   a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, metaKey: e.metaKey, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey })); }
 function hop(r, k = 1) { if (r.actor) r.actor.sv += 2.2 * k; else r.v += 2.6 * k; }
 function hover(r) { if (r === over) return; if (over && !over.actor) over.hov = 0; over = r; cv.classList.toggle('hit', !!r); $('ball').classList.toggle('big', !!r); if (!r || r.land) return; if (!r.actor) r.hov = 1; hop(r, r.cloud ? .7 : 1);
@@ -612,7 +614,7 @@ const cA = new T.Color(), cB = new T.Color(), c1 = new T.Color(), c2 = new T.Col
 // a look inside before you go: a small card with the first screen of the site, beside the mouse on the island in front, or above the row of worlds
 const peek = $('peek'), CAN_HOVER = matchMedia('(hover:hover) and (pointer:fine)'); let peekAt = -1, peekNav = -1, peekT = 0;
 function showPeek(i, x, y, above) {
-  if (i !== peekAt) { peekAt = i; const w = W[i]; $('pkI').src = `img/peek${i}.webp?v=1`; $('pkN').textContent = w.name; $('pkT').textContent = above ? w.text : 'Click to go in'; } else $('pkT').textContent = above ? W[i].text : 'Click to go in';
+  if (i !== peekAt) { peekAt = i; const w = W[i]; $('pkI').src = `img/peek${i}.webp?v=1`; $('pkN').textContent = w.name; $('pkT').textContent = above ? w.text : (UPCOMING.has(i) ? 'Upcoming' : 'Click to go in'); } else $('pkT').textContent = above ? W[i].text : (UPCOMING.has(i) ? 'Upcoming' : 'Click to go in');
   const w = peek.offsetWidth, h = peek.offsetHeight, right = x + 26 + w < innerWidth - 12; peek.style.transform = above ? `translate(${clamp(x - w / 2, 12, innerWidth - w - 12)}px,${y - h - 14}px)` : `translate(${right ? x + 26 : x - w - 26}px,${clamp(y - h / 2, 76, innerHeight - h - 12)}px)`; peek.classList.add('on');
 }
 const hidePeek = () => { peek.classList.remove('on'); };
@@ -663,7 +665,7 @@ function draw(now) {
   // travel: a critically damped spring, so it starts and stops softly
   if (calm) { pos = to; vel = 0; } else { const o = drag?.moved ? 13 : 5; vel += (o * o * (to - pos) - 2 * o * vel) * dt; pos += vel * dt; if (!drag && Math.abs(to - pos) < 5e-4 && Math.abs(vel) < 5e-4) { pos = to; vel = 0; } }
   quake = damp(quake, 0, 2.6, dt); if (quake < .01) quake = 0; ring.rotation.y = -pos * TAU / N; const i0 = mod(Math.floor(pos), N), i1 = (i0 + 1) % N, f = ease(pos - Math.floor(pos)), front = mod(Math.round(pos), N); if (ready) panel(mod(Math.round(to), N)); if (heard()) { air(dt, front); hail(front); }
-  spots.forEach((s, i) => { s.position.y = calm ? 0 : Math.sin(t * .75 + i * 1.9) * .13; s.rotation.z = calm ? 0 : Math.sin(t * .5 + i) * .010 + Math.sin(t * 27 + i) * .016 * quake; s.position.x = calm ? 0 : Math.sin(t * 31 + i * 2) * .10 * quake; s.rotation.x = calm ? 0 : Math.cos(t * .43 + i * 2) * .008 - look.y * .035 * nearTo(i); s.rotation.y = calm ? 0 : look.x * .085 * nearTo(i); }); airs.forEach((g, i) => { const k = soft(nearTo(i) * 1.6); g.visible = k > .02; g.scale.setScalar(Math.max(k, .001)); });
+  spots.forEach((s, i) => { const w = W[i]; if (w.low) w.low = calm || w.low < .002 ? 0 : damp(w.low, 0, 3.2, dt); s.position.y = calm ? 0 : Math.sin(t * .75 + i * 1.9) * .13 - 9 * (w.low || 0); s.rotation.z = calm ? 0 : Math.sin(t * .5 + i) * .010 + Math.sin(t * 27 + i) * .016 * quake; s.position.x = calm ? 0 : Math.sin(t * 31 + i * 2) * .10 * quake; s.rotation.x = calm ? 0 : Math.cos(t * .43 + i * 2) * .008 - look.y * .035 * nearTo(i); s.rotation.y = calm ? 0 : look.x * .085 * nearTo(i); }); airs.forEach((g, i) => { const k = soft(nearTo(i) * 1.6); g.visible = k > .02; g.scale.setScalar(Math.max(k, .001)); });
   spots.forEach((s, i) => { const d = mod(pos - i, N), k = 1 - soft((Math.min(d, N - d) - 1.3) / .55); if (i < N) { s.parent.visible = k > .02; s.parent.scale.setScalar(Math.max(k, .001)); } }); ring.updateMatrixWorld(true);
   // sky, weather, light
   for (const k in wx) wx[k] = calm ? aimWx[k] : damp(wx[k], aimWx[k], 1.6, dt); const camp = N > K ? nearTo(K) : 0, dark = Math.max(wx.night, camp * .6);
@@ -733,7 +735,10 @@ const first = mod(Math.round(pos), K);
 (async () => {
   try { let done = 0; const lag = +q.get('slow') || 0, step = p => p.then(() => new Promise(r => setTimeout(r, lag * (early.lag = (early.lag || 0) + 1)))).then(() => { $('bar').style.scale = `${++done / 3} 1`; dispatchEvent(new CustomEvent('worlds:step', { detail: done / 3 })); return lag && done === 3 ? new Promise(r => setTimeout(r, 900)) : 0; }); soon(5, () => bakeNow(5)); soon(first, () => bakeNow(first)); soon('sunny', () => again('sunny')); panel(first); unmute().catch(() => {});   /* starting the sound engine takes a moment: do it behind the loading screen */ await step(sky()); requestAnimationFrame(() => requestAnimationFrame(() => window.gate?.fade())); await Promise.all([step(world(first)), step(cast1())]); if (gl.compileAsync) await gl.compileAsync(scene, cam).catch(() => {}); ready = true; window.__t = performance.now(); try { sessionStorage.removeItem('worlds:again'); } catch { /* storage off */ } $('load').classList.add('gone'); document.body.classList.remove('booting'); talk(cameBack && !q.get('fest') ? 'Welcome back' : HELLO, cameBack ? 4 : 6); setTimeout(() => { if (!tossed && !still.matches && tour < 0 && !asleep && !sayT_()) talk('Pick me up and throw me', 5); }, 12000); }
   catch (e) { console.error(e); window.flat(); return; }
-  for (let k = 1; k < K; k++) { const i = (first + k) % K; soon(i, () => bakeNow(i)); }   /* the other worlds are fetched together */ const left = new Set([...Array(K).keys()].filter(i => i !== first)); while (left.size) { const here = mod(Math.round(to), K), i = [...left].sort((a, b) => Math.min(mod(a - here, K), mod(here - a, K)) - Math.min(mod(b - here, K), mod(here - b, K)))[0]; left.delete(i); await world(i).catch(console.error); }   /* the nearest world first, wherever the visitor has gone by now */
+  for (let i = 0; i < K; i++) if (i !== first) for (const f of [`w${i}.glb?v=${i === 3 ? 9 : 8}`, `w${i}${SMALL(i)}.webp?v=${i === 3 ? 8 : 7}`]) fetch('models/' + f, { priority: 'low' }).then(r => r.blob()).catch(() => {});
+  { const n0 = Math.round(to); while (!still.matches && Math.round(to) === n0 && (open < 1 || intro)) await beat(); }   /* let the clouds part first: nothing else is unpacked while they move, unless the visitor is already on the way to another world */
+  const left = new Set([...Array(K).keys()].filter(i => i !== first)); for (const i of left) soon(i, () => bakeNow(i));   /* the other worlds are fetched together */
+  while (left.size) { const here = mod(Math.round(to), K), i = [...left].sort((a, b) => Math.min(mod(a - here, K), mod(here - a, K)) - Math.min(mod(b - here, K), mod(here - b, K)))[0]; left.delete(i); await world(i).catch(console.error); }   /* the nearest world first, wherever the visitor has gone by now */
   await host(first).catch(console.error); await cast2().catch(console.error); if ((store.s || []).filter(k => k < K).length === K) { made = camp(); const quiet = () => drag || tour >= 0 || Math.abs(to - pos) > .01 || book.open ? setTimeout(quiet, 300) : relay(); made.then(quiet).catch(console.error); }
   for (let k = 1; k < K; k++) await host((first + k) % K).catch(console.error); document.body.dataset.all = 1;
 })();

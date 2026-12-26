@@ -139,3 +139,6 @@ header,nav{transition:opacity .25s}.leaving header,.leaving .panel,.leaving nav,
 #wxm{position:static;width:auto;max-width:none;max-height:none;overflow:visible;margin:2px 0 8px;padding:0;box-shadow:none;border-radius:0}#wxm:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#wxm>div{min-width:0}#wxm button span{overflow-wrap:anywhere}#wxm button{gap:9px;padding:6px 8px;font-size:15px}#wxm .tick{width:16px;flex:none}#wxm button:not([aria-checked=true]) .tick{display:none}
 .dress:not([hidden]){visibility:visible}.isflat .ham{display:none}.isflat .me a:not(#cv){display:flex}.isflat .tools{display:none}}
 @media(max-width:640px){.note{top:calc(76px + env(safe-area-inset-top))}}
+/* worlds that are not open yet */
+.panel .soon{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:0 0 8px;padding:0 18px 0 14px;border-radius:12px;border:2px solid currentColor;font-size:16px;font-weight:700}
+nav .lk{position:absolute;top:2px;right:14px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#10264f;box-shadow:0 2px 6px rgb(16 38 79/.25)}nav .lk .ic{width:15px;height:15px}@media(max-width:720px){nav .lk{right:8px}}@media(max-height:560px){nav .lk{position:static;background:none;box-shadow:none;color:inherit}nav button:has(.lk){flex-direction:row}}
