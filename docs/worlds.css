@@ -95,7 +95,6 @@ header{z-index:4}.who{align-items:center;gap:10px}.id{display:flex;align-items:b
 .menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:6px 10px;border-radius:10px;color:#10264f;text-align:left;font-weight:500;line-height:1.3}.menu button span{flex:1;min-width:0}.menu button:hover{background:#eef3fb}.menu button[aria-checked=true]{background:#e3ecfa;font-weight:700}.menu .tick{visibility:hidden}.menu [aria-checked=true] .tick{visibility:visible}.menu :focus-visible{outline-color:#10264f;outline-offset:-3px}.menu i{display:block;height:1px;margin:6px 10px;background:#dfe6f1}
 @media(pointer:coarse){.menu button{min-height:44px}}
 @media(max-width:1340px){.id{flex-direction:column;align-items:flex-start;gap:0}}
-/* phones: name and Contact on the first line; Resume, weather and the two switches on the second */
 @media(max-width:779px){header{gap:6px 0}.who{flex:1}.me,.tools{display:contents}.me a:not(#cv){margin-right:-4px}header::after{content:"";order:1;width:100%}.me #cv,.wx,.sq{order:2}.wx{flex:1;margin-left:2px}#wx{max-width:100%}.wx{position:static}.menu{top:calc(100% + 6px);right:14px;max-height:calc(100dvh - 130px)}.sq:last-child{margin-right:-4px}}
 @media(max-width:374px){.me #cv{padding:0 11px 0 9px;gap:5px}#wx{padding:0 4px 0 8px}.logo{width:30px;height:35px}}
 /* the words and buttons are there from the first moment, so the loader keeps to the space above them */
@@ -126,3 +125,17 @@ header,nav{transition:opacity .25s}.leaving header,.leaving .panel,.leaving nav,
 @keyframes la-f{50%{translate:0 -5px}}@keyframes la-b{0%,100%{transform:scale(1.05,.94)}50%{transform:translateY(-7px) scale(.98,1.03)}}
 @media(max-width:1180px) and (orientation:portrait){.la{left:0!important}.la .way{height:180px}}@media(prefers-reduced-motion:reduce){.la *{animation:none!important}}
 @media(max-height:560px){.la .way{scale:.72;transform-origin:50% 100%;margin-top:-50px}}
+
+/* the sky menu: weather on the left, festivals on the right */
+#wxm{min-width:0}#wxm:not([hidden]){display:grid;grid-template-columns:auto auto;gap:0 6px}#wxm>div{min-width:190px}#wxm b{display:block;padding:8px 10px 6px;font-size:14px;font-weight:600;color:#4a5b7d}@media(min-width:780px){#wxm{max-width:none}#wxm button{min-height:36px;padding-block:4px}}
+.ham,.mid,.mc,#wx .wi{display:none}
+/* phones: logo, Resume and one menu button; the rest opens in a sheet */
+@media(max-width:779px){.id .role{display:none}.id .name{position:static;font-size:0;padding:0}header::after{display:none}header{flex-wrap:nowrap}.who{flex:0 0 auto;min-width:44px;min-height:44px}.me{display:flex;margin:0 0 0 auto}.me a:not(#cv){display:none}.me #cv{padding:0 16px 0 12px;gap:8px}#cv .t{position:static;width:auto;height:auto;clip-path:none}
+.ham{display:grid;place-items:center;width:44px;padding:0;margin-left:6px}.ham .x,.mopen .ham .o{display:none}.mopen .ham .x{display:inline}
+.tools{position:absolute;top:calc(100% + 8px);left:14px;right:14px;display:block;width:auto;margin:0;padding:8px;border-radius:20px;background:#fff;color:#10264f;box-shadow:0 14px 34px rgb(16 38 79/.24);max-height:calc(100dvh - 84px - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;visibility:hidden}.mopen .tools{visibility:visible}
+.mid{display:block;margin:0;padding:10px 12px 12px;font-size:15px;line-height:1.35;color:#4a5b7d}.mid b{display:block;font-size:20px;letter-spacing:-.02em;color:#10264f}
+.mc,.tools .sq,#wx{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;max-width:none;min-height:50px;margin:0;padding:0 12px;border-radius:12px;color:#10264f;font:600 17px F,system-ui,sans-serif;letter-spacing:0;text-decoration:none}.mc:hover,.tools .sq:hover,#wx:hover,#wx[aria-expanded=true]{background:#eef3fb}#wx .wi{display:block;width:22px;height:22px;flex:none}#wx{flex-wrap:nowrap;position:relative;padding-top:20px;min-height:60px;padding-bottom:4px}#wx .now{flex:1;text-align:left}#wx .k{position:absolute;left:48px;top:7px;width:auto;height:auto;clip-path:none;font-size:14px;font-weight:500;color:#4a5b7d}#wx .k i{display:none}#wx .wi{margin-top:-14px}#wx .chev{margin-top:-14px}#wx .chev{width:20px;height:20px}
+.tools .sq::after{position:static;padding:0;background:none;font-size:17px;opacity:1;visibility:inherit;color:inherit}.tools :focus-visible{outline-color:#10264f;outline-offset:-3px}
+#wxm{position:static;width:auto;max-width:none;max-height:none;overflow:visible;margin:2px 0 8px;padding:0;box-shadow:none;border-radius:0}#wxm:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#wxm>div{min-width:0}#wxm button span{overflow-wrap:anywhere}#wxm button{gap:9px;padding:6px 8px;font-size:15px}#wxm .tick{width:16px;flex:none}#wxm button:not([aria-checked=true]) .tick{display:none}
+.dress:not([hidden]){visibility:visible}.isflat .ham{display:none}.isflat .me a:not(#cv){display:flex}.isflat .tools{display:none}}
+@media(max-width:640px){.note{top:calc(76px + env(safe-area-inset-top))}}
