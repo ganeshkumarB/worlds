@@ -20,4 +20,4 @@ addEventListener('worlds:step',function(e){hop(Math.round(e.detail*3))});addEven
 <script>function flat(){document.body.classList.add('isflat');document.getElementById('flat').hidden=false;document.getElementById('load').hidden=true}(function(){try{if(document.createElement('canvas').getContext('webgl2'))return}catch(e){}flat()})()</script>
 <noscript><style>#flat{display:grid!important}.panel,.tools,nav,#load{display:none}body{overflow:auto}</style></noscript>
 <script>function noApp(){try{if(!sessionStorage.getItem('worlds:again')){sessionStorage.setItem('worlds:again','1');return location.reload()}}catch(e){}flat()}</script>
-<script type="module" src="app.js?v=28" onerror="noApp()"></script></body></html>
+<script type="module" src="app.js?v=29" onerror="noApp()"></script></body></html>
