@@ -22,8 +22,8 @@ const W = [
   { name: 'Prompt Gallery', text: 'AI prompts, each shown with the result it made.', go: ['Open Prompt Gallery', 'https://prompts.ganeshuxcraft.in/'], sky: ['#a5dacd', '#f7f8e6'], ink: '#07362f', sunny: [-1.45, -2.55], pup: [-.45, -2.75], host: ['pixi', 1.55, -2.2, .95, 'Pixi'], lamps: [[2.5, -2.55, 0]] }
 ];
 const SECRET = { name: 'Camp', text: 'You found the hidden world. Everyone is here, and Sunny saved you a seat.', go: ['Say hello to Ganesh', ROOT + 'portfolio.html#contact'], sky: ['#3c3678', '#8a5c8c'], ink: '#ffffff', on: '#10264f', sunny: [-1.55, -2.55], pup: [1.3, -2.7], lamps: [], camp: [[0, -3.5, -1.0], [1, -2.65, -1.9], [2, 2.1, .3], [3, 3, -1.2]] };
-// worlds that can be looked at but not entered yet (user, 2026-12-26). To open one again take its number out: 1 Kalai Kit, 2 Mascot Gallery, 3 Prompt Gallery. The plain page in index.html (#flat) lists them too
-const UPCOMING = new Set([1, 2, 3]), LOCK = '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 11h12v8.500H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>'; W.forEach((w, i) => { if (UPCOMING.has(i)) w.go = ['Upcoming', '']; });
+// worlds that can be looked at but not entered yet (user, 2026-12-26; Kalai Kit reopened 2026-12-28). To open one again take its number out: 1 Kalai Kit, 2 Mascot Gallery, 3 Prompt Gallery. The plain page in index.html (#flat) lists them too
+const UPCOMING = new Set([2, 3]), LOCK = '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 11h12v8.500H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>'; W.forEach((w, i) => { if (UPCOMING.has(i)) w.go = ['Upcoming', '']; });
 const FLOOR = .04, SUNNY = .56;   // how large Sunny is on a world
 
 // ---------- the motion button ----------
