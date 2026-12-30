@@ -155,3 +155,8 @@ nav .nw.pops,.justopen h1 .nw{animation:nw-pop .55s cubic-bezier(.3,1.7,.5,1)}@k
 @media(max-height:560px){.guide{max-height:calc(100dvh - 76px);overflow:auto;padding-block:14px 6px}body:not(.g0) .guide{width:min(340px,calc(100vw - 32px))}body:not(.g0) .guide>p:not(.n){display:block;margin:4px 0 8px;font-size:16px;line-height:1.3}.guide h2{font-size:26px;margin-bottom:4px}.guide .w{min-height:46px}.guide .w img{width:36px;height:36px}}
 .isflat .guide,.isflat #how{display:none}.leaving .guide{opacity:0}
 @media(prefers-reduced-motion:reduce){.nw,.g1 nav::before{animation:none!important}}
+/* the small lock that opens and becomes the New tag */
+.ulk{position:fixed;left:0;top:0;z-index:3;display:grid;place-items:center;width:64px;height:64px;border-radius:32px;background:#fff;color:#10264f;box-shadow:0 8px 22px rgb(16 38 79/.22);pointer-events:none;opacity:0;transition:opacity .25s,width .35s cubic-bezier(.3,1.5,.5,1),height .35s,background .25s}.ulk.on{opacity:1}
+.ulk>*{grid-area:1/1;transition:opacity .2s,scale .3s cubic-bezier(.3,1.5,.5,1)}.ulk svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ulk rect{fill:currentColor}.ulk .sh{transform-box:view-box;transform-origin:15.5px 11px;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}.ulk b{font-size:22px;line-height:1;opacity:0;scale:.6}
+.ulk.open .sh{transform:translateY(-2px) rotate(24deg)}.ulk.new{width:84px;height:44px;background:#ffc83a}.ulk.new svg{opacity:0;scale:.6}.ulk.new b{opacity:1;scale:1}.g0 .ulk,.touring .ulk,.leaving .ulk,.booting .ulk{opacity:0}
+.shutnow h1 .nw{visibility:hidden}
