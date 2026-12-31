@@ -160,3 +160,5 @@ nav .nw.pops,.justopen h1 .nw{animation:nw-pop .55s cubic-bezier(.3,1.7,.5,1)}@k
 .ulk>*{grid-area:1/1;transition:opacity .2s,scale .3s cubic-bezier(.3,1.5,.5,1)}.ulk svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ulk rect{fill:currentColor}.ulk .sh{transform-box:view-box;transform-origin:15.5px 11px;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}.ulk b{font-size:22px;line-height:1;opacity:0;scale:.6}
 .ulk.open .sh{transform:translateY(-2px) rotate(24deg)}.ulk.new{width:84px;height:44px;background:#ffc83a}.ulk.new svg{opacity:0;scale:.6}.ulk.new b{opacity:1;scale:1}.g0 .ulk,.touring .ulk,.leaving .ulk,.booting .ulk{opacity:0}
 .shutnow h1 .nw{visibility:hidden}
+/* phones: the New tag stays inside its own button, clear of the larger world beside it */
+@media(max-width:720px) and (min-height:561px){nav .nw{left:auto;right:0;top:-12px}nav .nw.shut{top:2px}}
