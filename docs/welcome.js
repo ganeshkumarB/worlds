@@ -34,7 +34,7 @@ export default function welcome(c) {
     page = n; box.hidden = false; const B = document.body.classList; B.add('guiding'); B.toggle('g0', n === 0); B.toggle('g1', n === 1);
     if (n === 0) {
       const list = document.createElement('ul'); W.slice(0, K).forEach((w, i) => { const li = document.createElement('li'), b = btn('', 'w', () => { home = i; if (i !== front()) go(i); show(2); }), up = UPCOMING.has(i); b.innerHTML = `<img src="img/nav${i}.webp?v=9" alt="" width="56" height="56"><span><b></b><span></span></span><i class="${up ? 'up' : i === NEW ? 'nw' : ''}">${up ? LOCK + 'Upcoming' : i === NEW ? 'New' : 'Open'}</i>`; b.querySelector('b').textContent = w.name; b.querySelector('span span').textContent = LINE[i]; li.append(b); list.append(li); });
-      box.replaceChildren(count(1), head('Four worlds to visit'), para('Each island is one part of my work. Two are open, two are on the way.'), list, row(btn('Show me how', 'go', () => show(1)), btn('Skip', '', close)));
+      box.replaceChildren(count(1), head('Four worlds to visit'), para('Each island is one part of my work. Three are open, one is on the way.'), list, row(btn('Show me how', 'go', () => show(1)), btn('Skip', '', close)));
     } else if (n === 1) {
       home = front(); const next = [NEW, 0, 1, 2, 3].find(i => i >= 0 && i !== home && !UPCOMING.has(i)) ?? (home + 1) % K;   // an open world, the new one first
       box.replaceChildren(count(2), head('Move between worlds'), para(touch ? 'Swipe sideways, or tap a small island below.' : 'Drag sideways, use the arrow keys, or press a small island in the corner.'), row(btn(`Go to ${W[next].name}`, 'go', () => { go(next); show(2); }), btn('Skip', '', close)));
@@ -42,7 +42,7 @@ export default function welcome(c) {
       const i = front(), up = UPCOMING.has(i), a = document.createElement('a'); a.className = 'go'; if (!up) { a.href = W[i].go[1]; a.textContent = W[i].go[0]; a.addEventListener('click', () => put('worlds:guide')); }
       box.replaceChildren(count(3), head(up ? 'This one opens soon' : 'Go inside'), para(up ? 'You can look around here. Its door opens when the lock is gone.' : `${touch ? 'Tap' : 'Click'} the island, or use this button. “All worlds” there brings you back.`), row(...(up ? [btn('Look around', 'go', close)] : [a, btn('Look around first', '', close)])));
     }
-    if (focus) $('gT').focus({ preventScroll: true }); else sayIt('Guide: Four worlds to visit. Each island is one part of my work. Two are open, two are on the way.');
+    if (focus) $('gT').focus({ preventScroll: true }); else sayIt('Guide: Four worlds to visit. Each island is one part of my work. Three are open, one is on the way.');
   }
   function close() { if (page < 0) return; const had = box.contains(document.activeElement); page = -1; box.hidden = true; document.body.classList.remove('guiding', 'g0', 'g1'); put('worlds:guide'); if (had) ($('links').querySelector('a,button') || nav.children[front()])?.focus({ preventScroll: true }); }
   $('how').onclick = () => { c.ham(false); c.endTour(false); show(0); };
